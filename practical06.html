@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Marks Calculator</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 400px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f3f3f3;
+            border-radius: 8px;
+        }
+
+        .result h3 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .result p {
+            margin: 10px 0;
+            font-size: 17px;
+        }
+
+        #grade {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h2>Student Marks Calculator</h2>
+
+
+        <label>Mathematics</label>
+        <input type="number" id="sub1" placeholder="Enter Mathematics marks">
+
+
+        <label>Physics</label>
+        <input type="number" id="sub2" placeholder="Enter Physics marks">
+
+
+        <label>Chemistry</label>
+        <input type="number" id="sub3" placeholder="Enter Chemistry marks">
+
+
+        <label>English</label>
+        <input type="number" id="sub4" placeholder="Enter English marks">
+
+
+        <label>Computer Science</label>
+        <input type="number" id="sub5" placeholder="Enter Computer Science marks">
+
+
+        <button onclick="calculateGrade()">
+            Calculate Result
+        </button>
+
+
+        <div class="result">
+
+            <h3>Result</h3>
+
+            <p>
+                Total Marks:
+                <span id="total">0</span>
+                / 500
+            </p>
+
+            <p>
+                Percentage:
+                <span id="percentage">0</span>%
+            </p>
+
+            <p>
+                Grade:
+                <span id="grade">-</span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        function calculateGrade() {
+
+            let sub1 = document.getElementById("sub1").value;
+
+            let sub2 = document.getElementById("sub2").value;
+
+            let sub3 = document.getElementById("sub3").value;
+
+            let sub4 = document.getElementById("sub4").value;
+
+            let sub5 = document.getElementById("sub5").value;
+
+
+            let total =
+                parseFloat(sub1) +
+                parseFloat(sub2) +
+                parseFloat(sub3) +
+                parseFloat(sub4) +
+                parseFloat(sub5);
+
+
+            let percentage = (total / 500) * 100;
+
+            let grade = "";
+
+
+            if (percentage >= 80) {
+
+                grade = "A";
+
+            }
+
+            else if (percentage >= 70) {
+
+                grade = "B";
+
+            }
+
+            else if (percentage >= 60) {
+
+                grade = "C";
+
+            }
+
+            else {
+
+                grade = "F";
+
+            }
+
+
+            alert("Total Marks: " + total);
+
+            alert("Percentage: " + percentage.toFixed(2) + "%");
+
+            alert("Grade: " + grade);
+
+
+            document.getElementById("total").innerHTML = total;
+
+            document.getElementById("percentage").innerHTML =
+                percentage.toFixed(2);
+
+            document.getElementById("grade").innerHTML = grade;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
